@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N. Mudasir | Professional Web Developer</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:white;
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#111;
+  padding:15px 0;
+  text-align:center;
+  z-index:999;
+}
+.logo{
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* HERO */
+.hero{
+  padding:120px 20px 80px;
+  text-align:center;
+}
+.hero h1{
+  font-size:48px;
+}
+.hero p{
+  margin-top:10px;
+  font-size:20px;
+  color:#ccc;
+}
+
+/* PROFILE IMAGE */
+.profile-pic{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  border:5px solid #00ffc3;
+  margin:25px auto;
+  overflow:hidden;
+}
+.profile-pic img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* SECTIONS */
+.section{
+  max-width:900px;
+  margin:50px auto;
+  padding:40px;
+  background:#151515;
+  border-radius:15px;
+}
+.section h2{
+  font-size:32px;
+  margin-bottom:20px;
+  color:#00ffc3;
+}
+
+/* SKILLS */
+.skills-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.skill-tag{
+  padding:10px 16px;
+  background:#222;
+  border-radius:20px;
+  font-size:14px;
+}
+
+/* ADMIN MODALS */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal-box{
+  background:#111;
+  padding:25px;
+  border-radius:10px;
+  width:320px;
+}
+input,button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:5px;
+}
+button{
+  background:#00ffc3;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{font-size:38px;}
+  .hero p{font-size:18px;}
+  .section{margin:25px 10px;padding:25px;}
+  .skills-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  .profile-pic{width:210px;height:210px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">N. Mudasir Portfolio</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1 id="heroName" contenteditable="true">N. MUDASIR</h1>
+  <p id="heroTitle" contenteditable="true">Professional Web Developer & Designer</p>
+
+  <div class="profile-pic" id="profilePicContainer">
+    <img src="" id="imagePreview" style="display:none;">
+  </div>
+
+  <input type="file" id="uploadPic" onchange="uploadProfilePic(event)" hidden>
+  <button onclick="document.getElementById('uploadPic').click()">Upload Profile Picture</button>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+<h2>About Me</h2>
+<p id="about1" contenteditable="true">👋 Hello! I'm Mudasir, a passionate Web Developer.</p>
+<p id="about2" contenteditable="true">💻 I build modern responsive websites.</p>
+<p id="about3" contenteditable="true">🚀 My goal is to become a top tech expert.</p>
+</div>
+
+<!-- SKILLS -->
+<div class="section">
+<h2>Skills</h2>
+<div class="skills-list">
+<span class="skill-tag" contenteditable="true">HTML</span>
+<span class="skill-tag" contenteditable="true">CSS</span>
+<span class="skill-tag" contenteditable="true">JavaScript</span>
+<span class="skill-tag" contenteditable="true">React</span>
+<span class="skill-tag" contenteditable="true">Python</span>
+<span class="skill-tag" contenteditable="true">WordPress</span>
+</div>
+</div>
+
+<!-- ADMIN LOGIN BUTTON -->
+<button style="position:fixed;bottom:20px;right:20px;" onclick="openLogin()">Admin Login</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h3>Admin Login</h3>
+    <input id="adminUser" placeholder="Username">
+    <input id="adminPass" type="password" placeholder="Password">
+    <button onclick="loginAdmin()">Login</button>
+    <p id="loginError" style="color:red;display:none;">Wrong Login</p>
+  </div>
+</div>
+
+<script>
+/* ---------- ADMIN LOGIN ---------- */
+const ADMIN_USER="admin";
+const ADMIN_PASS="1234";
+
+function openLogin(){
+ document.getElementById("loginModal").style.display="flex";
+}
+
+function loginAdmin(){
+ let u=document.getElementById("adminUser").value;
+ let p=document.getElementById("adminPass").value;
+ if(u===ADMIN_USER && p===ADMIN_PASS){
+   localStorage.setItem("isAdmin","true");
+   document.getElementById("loginModal").style.display="none";
+   alert("Admin Mode ON");
+ }else{
+   document.getElementById("loginError").style.display="block";
+ }
+}
+
+/* ---------- SAVE TEXT EDITS ---------- */
+document.querySelectorAll("[contenteditable=true]").forEach(el=>{
+ let key="edit_"+el.id;
+ if(localStorage.getItem(key)) el.innerHTML=localStorage.getItem(key);
+
+ el.addEventListener("input",()=>{
+  if(localStorage.getItem("isAdmin")==="true"){
+    localStorage.setItem(key,el.innerHTML);
+  }
+ });
+});
+
+/* ---------- PROFILE PIC SAVE ---------- */
+function uploadProfilePic(e){
+ if(localStorage.getItem("isAdmin")!=="true"){
+   alert("Admin only!");
+   return;
+ }
+ let file=e.target.files[0];
+ if(!file) return;
+
+ let reader=new FileReader();
+ reader.onload=x=>{
+   localStorage.setItem("profileImage",x.target.result);
+   document.getElementById("profilePicContainer").innerHTML=
+   `<img src="${x.target.result}">`;
+ };
+ reader.readAsDataURL(file);
+}
+
+window.onload=()=>{
+ let img=localStorage.getItem("profileImage");
+ if(img){
+  document.getElementById("profilePicContainer").innerHTML=
+  `<img src="${img}">`;
+ }
+};
+</script>
+
+</body>
+</html>
